@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "description": "Builds www/vendor/prosemirror.js, the only third-party code lesswrite runs",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --format=esm --minify --legal-comments=eof --outfile=../www/vendor/prosemirror.js"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "prosemirror-commands": "1.7.2",
+    "prosemirror-history": "1.5.2",
+    "prosemirror-inputrules": "1.7.0",
+    "prosemirror-keymap": "1.2.3",
+    "prosemirror-model": "1.25.13",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-view": "1.44.0"
+  }
+}

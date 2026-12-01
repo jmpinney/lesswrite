@@ -1,0 +1,14 @@
+# lesswrite: plain-text book editor; static nginx with WebDAV saves. Put it behind a reverse proxy with authentication:
+# it has no login of its own, and anyone who can reach it can edit your books.
+services:
+  lesswrite:
+    image: nginxinc/nginx-unprivileged:1.30.6-alpine
+    container_name: lesswrite
+    restart: unless-stopped
+    user: "1000:1000"   # the owner of ./writing, so saved chapters belong to you
+    volumes:
+      - ./writing:/writing   # one folder per book, one .txt per chapter
+      - ./www:/srv/www:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8080:8080"

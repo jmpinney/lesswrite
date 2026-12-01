@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dracula">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <title>lesswrite</title>
+  <script>try { var t = localStorage.getItem("lesswrite.theme") || "dracula"; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="preload" href="/vendor/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="ed">
+  <header class="top">
+    <button id="sideBtn" type="button" aria-controls="side" aria-label="Chapters">☰</button>
+    <span class="where"><a href="/" id="bookLink">~/writing/</a><span id="chapterTitle"></span></span>
+    <span id="status" role="status" aria-live="polite"></span>
+  </header>
+
+  <div class="find" id="find" hidden>
+    <input id="findQ" type="search" placeholder="find" aria-label="Find" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <input id="replQ" type="text" placeholder="replace with" aria-label="Replace with" autocomplete="off" spellcheck="false">
+    <button id="scope" type="button" aria-label="Search scope">chapter</button>
+    <span id="findCount"></span>
+    <button id="findPrev" type="button" aria-label="Previous match">↑</button>
+    <button id="findNext" type="button" aria-label="Next match">↓</button>
+    <button id="replOne" type="button">replace</button>
+    <button id="replAll" type="button">all</button>
+    <button id="findClose" type="button" aria-label="Close find">×</button>
+    <ul id="bookHits" hidden></ul>
+  </div>
+
+  <div class="body">
+    <nav id="side" aria-label="Chapters">
+      <h2><a href="/">~/writing/</a><span id="bookName"></span></h2>
+      <ol id="chapters"></ol>
+      <p class="total" id="bookTotal"></p>
+      <p class="actions">
+        <button id="newCh" type="button">new</button>
+        <button id="renameCh" type="button">rename</button>
+        <button id="upCh" type="button" aria-label="Move chapter up">↑</button>
+        <button id="downCh" type="button" aria-label="Move chapter down">↓</button>
+        <button id="trashCh" type="button">trash</button>
+      </p>
+      <p class="actions"><button id="renameBook" type="button">rename book</button></p>
+    </nav>
+    <main id="scroller"><div id="editor" class="indent"></div></main>
+    <div class="panel" id="panel" hidden>
+      <div class="row"><span class="label">font</span><span id="fonts"></span></div>
+      <div class="row"><span class="label">size</span><button id="sizeDown" type="button" aria-label="Smaller">−</button><span id="sizeVal"></span><button id="sizeUp" type="button" aria-label="Larger">+</button></div>
+      <div class="row"><span class="label">paragraphs</span><span id="paras"></span></div>
+      <div class="row"><span class="label">smart “ ” —</span><span id="smart"></span></div>
+      <div class="row"><span class="label">theme</span><span id="themes"></span></div>
+    </div>
+  </div>
+
+  <footer class="keys">
+    <span><kbd>^J</kbd><button id="sideKey" type="button" aria-controls="side">chapters</button></span>
+    <span><kbd>^F</kbd><button id="findKey" type="button" aria-controls="find">find</button></span>
+    <span><kbd>^S</kbd><button id="saveKey" type="button">save</button></span>
+    <span><button id="panelBtn" type="button" aria-controls="panel">aa</button></span>
+    <span class="spacer"></span>
+    <span id="words"></span>
+  </footer>
+  <script type="module" src="/js/editor.js"></script>
+</body>
+</html>
