@@ -503,7 +503,7 @@ async function askTitle(message, value) {
   }
 }
 
-$("newCh").addEventListener("click", async () => {
+async function newChapter() {
   const nums = chapters.map((c) => parseName(c.name)).filter((p) => p.num != null);
   const next = nums.length ? Math.max(...nums.map((p) => p.num)) + 1 : chapters.length + 1;
   const width = Math.max(2, ...nums.map((p) => p.width), String(next).length);
@@ -517,7 +517,9 @@ $("newCh").addEventListener("click", async () => {
   texts.set(name, "");
   await loadBook();
   await open(name);
-});
+}
+$("newCh").addEventListener("click", newChapter);
+$("newKey").addEventListener("click", newChapter);
 
 // Renames chapter `from` to `to` on the server and everywhere here; false if it couldn't
 async function renameFile(from, to) {
