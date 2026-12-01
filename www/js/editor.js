@@ -518,7 +518,6 @@ async function newChapter() {
   await loadBook();
   await open(name);
 }
-$("newCh").addEventListener("click", newChapter);
 $("newKey").addEventListener("click", newChapter);
 
 // Renames chapter `from` to `to` on the server and everywhere here; false if it couldn't
@@ -784,6 +783,7 @@ document.addEventListener("keydown", (e) => {
   if (mod && !e.altKey && (e.key === "s" || e.key === "S")) { e.preventDefault(); save(); }
   else if (mod && !e.altKey && (e.key === "j" || e.key === "J")) { e.preventDefault(); toggleSide(); }
   else if (mod && !e.altKey && (e.key === "f" || e.key === "F")) { e.preventDefault(); showFind(true); }
+  else if (mod && e.shiftKey && !e.altKey && e.key === "Enter") { e.preventDefault(); if (!$("dialog").open) newChapter(); }
   else if (e.key === "Escape" && !$("dialog").open) {
     if (!$("panel").hidden) $("panel").hidden = true;
     else if (!$("find").hidden) showFind(false);

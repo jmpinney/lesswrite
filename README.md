@@ -11,7 +11,7 @@ lesswrite is a few static files served by nginx. It has no database, no app serv
 - **Autosave** every 10 seconds, plus when you switch chapters, leave the page or press `Ctrl`/`⌘`+`S`.
 - **Safe across devices**: before saving, lesswrite checks that the file hasn't changed elsewhere. If it has, it asks which version to keep and puts the other in the book's trash.
 - **Offline-tolerant**: unsaved changes are also kept in the browser and offered back the next time you open the chapter.
-- **Chapters**: create (**new chapter** in the bottom bar), rename, reorder and trash them. Word counts per chapter and for the whole book, plus note counts.
+- **Chapters**: create (**new chapter** in the bottom bar, or `Ctrl`/`⌘`+`Shift`+`Enter`), rename, reorder and trash them. Word counts per chapter and for the whole book, plus note counts.
 - **Find and replace** in the chapter or across the whole book.
 - **Smart punctuation**: typing `"` gives “ ”, `--` gives —, `...` gives …. It can be turned off.
 - **Fonts and themes**: serif, sans, mono or VT323; indented book-style paragraphs or spaced ones; Dracula (default), auto, light, dark and sepia.
@@ -108,6 +108,7 @@ Names may not start with a dot, and nothing outside a book folder can be written
 | Key | Action |
 |---|---|
 | `Ctrl`/`⌘`+`S` | Save now |
+| `Ctrl`/`⌘`+`Shift`+`Enter` | New chapter (also **new chapter** in the bottom bar) |
 | `Ctrl`/`⌘`+`J` | Show or hide the chapter list |
 | `Ctrl`/`⌘`+`F` | Find and replace (`Enter` next, `Shift`+`Enter` previous) |
 | `Ctrl`/`⌘`+`I`, `Ctrl`/`⌘`+`B` | Italic, bold |
